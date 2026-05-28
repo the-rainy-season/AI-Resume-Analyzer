@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>PROFESSION RESUME</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>PROFESSION RESUME</h1>
+
+    <p>AI Resume Analyzer Website</p>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="resume"
+               accept=".pdf"
+               required>
+
+        <br>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    {% if percentage is defined %}
+
+    <div class="result">
+
+        <h2>
+            Resume Score:
+            {{ percentage }}%
+        </h2>
+
+        <div class="progress-bar">
+
+            <div class="progress"
+                 style="width: {{ percentage }}%">
+            </div>
+
+        </div>
+
+        <h3>Skills Found</h3>
+
+        <ul>
+            {% for skill in found_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Suggestions</h3>
+
+        <ul>
+            {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
